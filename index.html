@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arpan Shukla | AI &amp; Backend Software Engineer</title>
+  <meta name="description" content="Portfolio of Arpan Shukla — AI &amp; Backend Software Engineer and Master's candidate in Digital Strategy, AI, and Innovation at IE Business School, Madrid." />
+  <meta property="og:title" content="Arpan Shukla | AI &amp; Backend Software Engineer" />
+  <meta property="og:description" content="Production AI, RAG systems, distributed backend engineering, and enterprise Dynamics 365 &amp; GCP architectures." />
+  <meta property="og:type" content="website" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#141413',
+            surface: '#FCFCFB',
+            solar: {
+              100: '#ffde1a',
+              200: '#ffce00',
+              300: '#ffa700',
+              400: '#ff8d00',
+              500: '#ff7400'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['"Iowan Old Style"', '"Palatino Linotype"', 'Palatino', 'Georgia', 'Cambria', '"Times New Roman"', 'serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    html.dark {
+      color-scheme: dark;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .clean-hero-bg {
+      background:
+        radial-gradient(50% 34% at 88% 4%, rgba(255, 206, 0, 0.08) 0%, transparent 70%),
+        radial-gradient(42% 30% at 8% 14%, rgba(255, 116, 0, 0.06) 0%, transparent 70%);
+    }
+    html.dark .clean-hero-bg {
+      background:
+        radial-gradient(50% 34% at 88% 4%, rgba(255, 206, 0, 0.09) 0%, transparent 70%),
+        radial-gradient(42% 30% at 8% 14%, rgba(255, 116, 0, 0.08) 0%, transparent 70%);
+    }
+    .name-underline {
+      background-image: linear-gradient(90deg, #ffde1a 0%, #ffa700 55%, #ff7400 100%);
+      background-repeat: no-repeat;
+      background-size: 100% 4px;
+      background-position: 0 96%;
+      padding-bottom: 3px;
+    }
+    .solar-text {
+      background: linear-gradient(90deg, #ff8d00 0%, #ff7400 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .cursor-blink {
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .animate-pulse-dot {
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    .card-hover {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Highlighted Colourful Impact Stat Cards */
+    .impact-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .impact-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 55%);
+      pointer-events: none;
+    }
+    .impact-card:hover {
+      transform: translateY(-5px) scale(1.015);
+      box-shadow: 0 18px 34px -14px rgba(255, 116, 0, 0.38);
+    }
+
+    /* Apple-Level Hover Effects for "How I Work" Cards */
+    .apple-principle-card {
+      position: relative;
+      overflow: hidden;
+      transition:
+        transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 380ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 320ms ease,
+        background-color 320ms ease;
+      will-change: transform;
+    }
+    .apple-principle-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 206, 0, 0.22),
+        rgba(255, 116, 0, 0.08) 40%,
+        transparent 72%
+      );
+      opacity: 0;
+      transition: opacity 320ms ease;
+      pointer-events: none;
+    }
+    .apple-principle-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ffde1a, #ffa700, #ff7400);
+      opacity: 0;
+      transform: scaleX(0.3);
+      transform-origin: left;
+      transition: opacity 320ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .apple-principle-card:hover {
+      transform: translateY(-6px) scale(1.012);
+      border-color: rgba(255, 141, 0, 0.65);
+      box-shadow:
+        0 24px 44px -18px rgba(20, 20, 19, 0.14),
+        0 8px 20px -10px rgba(255, 116, 0, 0.22);
+    }
+    .apple-principle-card:hover::before {
+      opacity: 1;
+    }
+    .apple-principle-card:hover::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    .apple-principle-icon {
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), background 320ms ease, color 320ms ease, box-shadow 320ms ease;
+    }
+    .apple-principle-card:hover .apple-principle-icon {
+      transform: scale(1.1) rotate(-3deg);
+      background: linear-gradient(135deg, #ffce00 0%, #ff7400 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 8px 18px -6px rgba(255, 116, 0, 0.55);
+    }
+    .apple-principle-plus {
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease, color 240ms ease, border-color 240ms ease;
+    }
+    .apple-principle-card:hover .apple-principle-plus {
+      background-color: #141413;
+      color: #ffde1a;
+      border-color: #141413;
+      transform: scale(1.08);
+    }
+
+    /* Interactive Moving Marquee */
+    .marquee-wrap {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 1rem;
+      width: max-content;
+      animation: marquee-scroll 34s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #resume-printable, #resume-printable * { visibility: visible; }
+      #resume-printable {
+        position: fixed;
+        inset: 0;
+        background: #ffffff !important;
+        color: #141413 !important;
+        padding: 24px !important;
+        overflow: visible !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 min-h-screen flex flex-col selection:bg-solar-100/60 selection:text-zinc-950 dark:selection:bg-solar-500/30 dark:selection:text-solar-100">
+  <!-- Sticky Editorial Navbar -->
+  <header class="sticky top-0 z-40 border-b border-zinc-200/80 dark:border-zinc-800 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-6 min-w-0">
+        <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+          <span id="nav-initials" class="w-8 h-8 rounded-lg bg-obsidian text-solar-100 font-serif font-bold text-xs tracking-tight flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">AS</span>
+          <span id="nav-name" class="font-serif font-bold text-base tracking-tight text-zinc-950 dark:text-white truncate">Arpan Shukla</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-1 text-sm" id="desktop-nav">
+          <a href="#ie-journey" class="px-3 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">IE Madrid</a>
+          <a href="#about" class="px-3 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">About</a>
+          <a href="#principles" class="px-3 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">How I Work</a>
+          <a href="#experience" class="px-3 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">Experience</a>
+          <a href="#projects" class="px-3 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">Projects</a>
+          <a href="#contact" class="px-3 py-1.5 rounded-lg text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">Contact</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="cmdk-trigger" type="button" class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 hover:border-solar-400 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 transition-colors">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-zinc-500"></i>
+          <span class="hidden sm:inline">Search...</span>
+          <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[11px] font-mono rounded bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300">⌘K</kbd>
+        </button>
+
+        <button id="customize-trigger" type="button" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-obsidian hover:bg-solar-500 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+          <span>Customize</span>
+        </button>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-700 dark:text-solar-100 transition-colors">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+
+        <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-300 transition-colors">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div id="mobile-nav" class="hidden md:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-3">
+      <div class="grid grid-cols-2 gap-1.5 text-sm">
+        <a href="#about" data-mobile-link="true" class="px-3 py-2 rounded-lg bg-zinc-50 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200">About</a>
+        <a href="#principles" data-mobile-link="true" class="px-3 py-2 rounded-lg bg-zinc-50 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200">How I Work</a>
+        <a href="#experience" data-mobile-link="true" class="px-3 py-2 rounded-lg bg-zinc-50 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200">Experience</a>
+        <a href="#projects" data-mobile-link="true" class="px-3 py-2 rounded-lg bg-zinc-50 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200">Projects</a>
+        <a href="#ie-journey" data-mobile-link="true" class="px-3 py-2 rounded-lg bg-zinc-50 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200">IE Madrid</a>
+        <a href="#contact" data-mobile-link="true" class="px-3 py-2 rounded-lg bg-zinc-50 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="flex-1 clean-hero-bg">
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Introduction -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="hero-availability" class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-solar-300/60 dark:border-solar-400/40 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 text-xs font-medium shadow-2xs">
+              <span class="w-2 h-2 rounded-full bg-solar-500 animate-pulse-dot"></span>
+              <span id="hero-availability-text">Building Production AI &amp; Distributed Systems</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 text-xs font-mono">
+              <i data-lucide="map-pin" class="w-3 h-3 text-solar-500"></i>
+              <span id="hero-location">Madrid, Spain</span>
+            </span>
+          </div>
+
+          <div class="space-y-4">
+            <div class="space-y-1.5">
+              <p class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-solar-500 font-semibold">
+                <span id="hero-role-kicker">AI &amp; Backend Software Engineer · IE Business School</span>
+              </p>
+              <div class="flex flex-wrap items-baseline gap-x-2.5">
+                <span class="font-serif italic text-2xl sm:text-3xl text-zinc-600 dark:text-zinc-400">Salut, This is</span>
+                <span id="hero-display-name" class="font-serif font-bold text-3xl sm:text-4xl tracking-tight text-zinc-950 dark:text-white name-underline">Arpan Shukla</span>
+              </div>
+            </div>
+
+            <h1 id="hero-headline" class="text-3xl sm:text-[2.7rem] font-extrabold tracking-tight leading-[1.13] text-zinc-950 dark:text-white">
+              I engineer AI integrated backend systems &amp; <span class="font-serif italic font-semibold solar-text">products that scale.</span>
+            </h1>
+
+            <p id="hero-subheadline" class="text-base sm:text-[17px] text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-2xl"></p>
+          </div>
+
+          <!-- Role Ticker Pill -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xs text-xs sm:text-sm">
+            <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded font-bold text-obsidian" style="background: linear-gradient(90deg, #ffde1a, #ffa700);">NOW</span>
+            <span id="typing-role" class="font-mono text-zinc-900 dark:text-zinc-100"></span>
+            <span class="cursor-blink text-solar-500 font-bold">|</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <a href="#about" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-obsidian hover:bg-solar-500 text-white text-sm font-semibold shadow-xs transition-colors">
+              <span>More about me</span>
+              <i data-lucide="arrow-down" class="w-4 h-4"></i>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-solar-500 hover:text-solar-500 text-zinc-900 dark:text-zinc-100 text-sm font-semibold transition-colors">
+              <span>Get in touch</span>
+            </a>
+            <button id="hero-resume-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-solar-300/70 dark:border-solar-400/40 bg-white dark:bg-zinc-900 hover:bg-solar-100/20 text-zinc-900 dark:text-zinc-100 text-sm font-semibold transition-colors">
+              <i data-lucide="file-text" class="w-4 h-4 text-solar-500"></i>
+              <span>Resume</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Portrait & Clean Editorial Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-5 shadow-md space-y-4">
+            <div class="relative rounded-2xl overflow-hidden bg-zinc-100 aspect-square border border-zinc-200/80 dark:border-zinc-800 flex items-center justify-center group">
+              <img id="hero-portrait-img" src="" alt="Arpan Shukla portrait" class="w-full h-full object-cover object-top" />
+              <div id="hero-portrait-placeholder" class="hidden text-center px-6 py-8 space-y-3">
+                <div class="w-20 h-20 mx-auto rounded-2xl bg-obsidian text-solar-100 font-serif font-bold text-3xl flex items-center justify-center shadow-sm">
+                  <span id="card-monogram">AS</span>
+                </div>
+                <p class="font-serif text-lg font-semibold text-zinc-900">Your Portrait Goes Here</p>
+              </div>
+
+              <label for="portrait-upload-input" class="hidden cursor-pointer absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/95 hover:bg-obsidian text-zinc-900 hover:text-white border border-zinc-200 text-xs font-semibold backdrop-blur-md transition-colors shadow-xs">
+                <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                <span id="portrait-upload-label">Change Photo</span>
+              </label>
+              <input id="portrait-upload-input" type="file" accept="image/*" class="hidden" />
+            </div>
+
+            <!-- Clean Light Credential Panel -->
+            <div class="rounded-2xl bg-zinc-50/80 dark:bg-zinc-950/70 p-4 space-y-3 border border-zinc-200/80 dark:border-zinc-800">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h2 id="card-name" class="font-serif font-bold text-lg text-zinc-950 dark:text-white leading-tight">Arpan Shukla</h2>
+                  <p id="card-role" class="font-mono text-[11px] text-solar-500 font-semibold mt-0.5">AI &amp; Backend Software Engineer</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-obsidian text-solar-100 font-mono text-[10px] font-bold uppercase tracking-wider">IE '27</span>
+              </div>
+
+              <div class="space-y-1.5 pt-2.5 border-t border-zinc-200/80 dark:border-zinc-800 text-xs text-zinc-700 dark:text-zinc-300">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="award" class="w-3.5 h-3.5 text-solar-400 shrink-0"></i>
+                  <span>Microsoft National AI Hackathon 2024 Runner Up</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i data-lucide="globe" class="w-3.5 h-3.5 text-solar-500 shrink-0"></i>
+                  <span>India, US, Europe (Spain), China, Dubai &amp; Mauritius</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <a id="card-linkedin" href="https://www.linkedin.com/in/arpan-shukla-452241243/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-white dark:bg-zinc-900 hover:border-solar-400 hover:text-solar-500 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 text-xs font-semibold transition-colors">
+                  <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                  <span>LinkedIn</span>
+                </a>
+                <a id="card-github" href="https://github.com/Arpanx41/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-white dark:bg-zinc-900 hover:border-solar-400 hover:text-solar-500 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 text-xs font-semibold transition-colors">
+                  <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                  <span>GitHub</span>
+                </a>
+                <a id="card-upwork" href="https://www.upwork.com/freelancers/~01f4fb35b7f19cdc81?p=1884550245990813696" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-white dark:bg-zinc-900 hover:border-solar-500 hover:text-solar-500 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 text-xs font-semibold transition-colors">
+                  <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+                  <span>Upwork</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive "Worked At and With" Marquee -->
+    <section class="border-y border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 py-9">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-5">
+        <p class="text-center font-mono text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400">
+          Worked at and with
+        </p>
+
+        <div class="marquee-wrap py-1">
+          <div class="marquee-track" id="logo-marquee-track"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Combined IE Business School Section (Small 2x2 Photo Grid + Unified Context + LinkedIn Post) -->
+    <section id="ie-journey" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-zinc-200/80 dark:border-zinc-800">
+      <div class="rounded-3xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 shadow-xs">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <!-- Compact 2x2 HD Photo Collage -->
+          <div class="lg:col-span-6">
+            <div id="gallery-grid" class="grid grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Combined Description + First IE LinkedIn Post -->
+          <div class="lg:col-span-6 space-y-4">
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-solar-500">IE Business School · Madrid, Spain</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white leading-tight">
+              AI Product Building, Tech Consulting &amp; <span class="italic solar-text">Digital Transformation.</span>
+            </h2>
+            <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+              Currently pursuing my Master's in Digital Strategy, AI, and Innovation at IE University (Apr 2026 to Jul 2027) across IE Tower and the Maria de Molina campus in Madrid. My focus brings together production backend engineering, Generative AI and LLM applications, AI product strategy, data driven decision making, and enterprise digital transformation for global markets.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300">#TechConsulting</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300">#DigitalTransformation</span>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300">#AI</span>
+            </div>
+            <div class="pt-1">
+              <a href="https://www.linkedin.com/posts/arpan-shukla-452241243_techconsulting-digitaltransformation-ai-ugcPost-7531654438466314241-9TlN/?highlightedUpdateUrn=urn%3Ali%3Aactivity%3A7531654441591107584&amp;highlightedUpdateType=SOCIAL_SHARE&amp;origin=SOCIAL_SHARE&amp;utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAADxelT4BEiDVl7-4RXjPsDnzZ92g9jAAhd4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian hover:bg-solar-500 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors">
+                <i data-lucide="linkedin" class="w-4 h-4"></i>
+                <span>Read First IE Post on LinkedIn</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlighted & Colourful Impact Metrics Strip (#ffde1a -> #ffce00 -> #ffa700 -> #ff7400) -->
+    <section class="py-12 border-b border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-solar-500">Key Impact Highlights</p>
+          <span class="h-1 w-20 rounded-full" style="background: linear-gradient(90deg, #ffde1a, #ffce00, #ffa700, #ff8d00, #ff7400);"></span>
+        </div>
+        <div id="impact-stats-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+      <div class="max-w-3xl space-y-5">
+        <p class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-solar-500">About Me</p>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white leading-tight">
+          From high volume ERP backends to production <span class="italic solar-text">GenAI &amp; RAG systems.</span>
+        </h2>
+
+        <div class="flex flex-wrap gap-2 pt-1">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-medium text-zinc-800 dark:text-zinc-200">🎓 IE Business School '27</span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-zinc-900 border border-solar-400/50 text-xs font-medium text-zinc-900 dark:text-solar-100">🏆 Microsoft AI Hackathon '24 Runner Up</span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-medium text-zinc-800 dark:text-zinc-200">💼 3+ Yrs · Team Lead</span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-medium text-zinc-800 dark:text-zinc-200">🌐 6 Global Markets</span>
+        </div>
+
+        <div id="about-bio-container" class="space-y-3 text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed pt-1"></div>
+
+        <button id="toggle-bio-btn" type="button" class="inline-flex items-center gap-1.5 text-sm font-semibold text-solar-500 hover:underline">
+          <span id="toggle-bio-label">Keep reading</span>
+          <i data-lucide="chevron-down" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- How I Work Section (Apple-Level Spotlight & Spring Hover Effects) -->
+    <section id="principles" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-zinc-200/80 dark:border-zinc-800">
+      <div class="space-y-8">
+        <div class="max-w-2xl space-y-2">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-solar-500">How I Work</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
+            Principles behind every system I ship.
+          </h2>
+          <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
+            Whether designing a low latency RAG pipeline or leading a cross border ERP rollout, these four habits guide my engineering.
+          </p>
+        </div>
+
+        <div id="principles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- Experience & Education Section -->
+    <section id="experience" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-zinc-200/80 dark:border-zinc-800">
+      <div class="space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-solar-500">Experience &amp; Education</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
+              From IE University to the <span class="italic solar-text">Global Market.</span>
+            </h2>
+          </div>
+          <div id="exp-tabs" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="exp-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-zinc-200/80 dark:border-zinc-800">
+      <div class="space-y-7">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-solar-500">Featured Projects</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
+              AI agents &amp; RAG systems first, plus Dynamics 365 &amp; ERP APIs.
+            </h2>
+          </div>
+          <div class="relative w-full md:w-72">
+            <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="projects-search-input" type="text" placeholder="Filter projects or tech..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm focus:outline-none focus:ring-2 focus:ring-solar-400/40" />
+          </div>
+        </div>
+
+        <div id="project-filter-bar" class="flex flex-wrap items-center gap-2"></div>
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- Speaking & Technical Training Section -->
+    <section id="speaking" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-zinc-200/80 dark:border-zinc-800">
+      <div class="space-y-6">
+        <div class="max-w-2xl space-y-2">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-solar-500">Speaking &amp; Technical Training</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
+            Sharing engineering practice <span class="italic solar-text">with teams.</span>
+          </h2>
+        </div>
+
+        <div class="apple-principle-card rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 shadow-2xs">
+          <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-3 max-w-2xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-solar-100/30 dark:bg-solar-500/20 text-zinc-900 dark:text-solar-100 border border-solar-300/60">
+                  <i data-lucide="mic" class="w-3 h-3 text-solar-500"></i>
+                  <span>Speaker &amp; Trainer</span>
+                </span>
+                <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400">Intech Systems Pvt. Ltd.</span>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-zinc-950 dark:text-white">
+                Web Services &amp; REST API Training for Microsoft Dynamics 365 Business Central
+              </h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                Conducted a dedicated technical training session on Web Services and REST APIs during my tenure at Intech Systems, walking engineers through practical ERP API integration workflows and Microsoft Business Central connectivity patterns.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300">#API</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300">#MicrosoftBusinessCentral</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300">#BeyondBoundaries</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs bg-zinc-100 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300">Web Services</span>
+                <span class="px-2.5 py-1 rounded-lg text-xs bg-zinc-100 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300">REST APIs</span>
+              </div>
+            </div>
+
+            <div class="shrink-0">
+              <a href="https://www.linkedin.com/posts/arpan-shukla-452241243_api-microsoftbusinesscentral-beyondboundaries-share-7150066092571365376-IVC7/?highlightedUpdateUrn=urn%3Ali%3Aactivity%3A7150066094244896771&amp;highlightedUpdateType=SOCIAL_SHARE&amp;origin=SOCIAL_SHARE&amp;utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAADxelT4BEiDVl7-4RXjPsDnzZ92g9jAAhd4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian hover:bg-solar-500 text-white text-xs sm:text-sm font-semibold shadow-xs transition-colors">
+                <i data-lucide="linkedin" class="w-4 h-4"></i>
+                <span>View Training Post</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills & Languages Section -->
+    <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-zinc-200/80 dark:border-zinc-800">
+      <div class="space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div class="space-y-2">
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-solar-500">Technical Stack &amp; Languages</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
+              Tools I build and ship with.
+            </h2>
+          </div>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">Click any skill pill to filter matching projects</p>
+        </div>
+
+        <div id="skills-categories-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+        <!-- Languages Strip -->
+        <div class="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-sm font-semibold text-zinc-950 dark:text-white">Languages</h3>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Cross cultural communication across international engineering teams</p>
+          </div>
+          <div id="languages-list" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Let's Get in Touch Section -->
+    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-t border-zinc-200/80 dark:border-zinc-800">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="space-y-2">
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-solar-500">Contact</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
+              Let's get in touch
+            </h2>
+            <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Open to AI Engineering, Backend Architecture, AI Product roles, and freelance ERP/AI collaborations.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Email</p>
+                <p id="contact-email-display" class="text-sm font-semibold text-zinc-950 dark:text-white truncate mt-0.5">arpanshuklaxnwork@gmail.com</p>
+              </div>
+              <button type="button" data-copy-email="true" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:border-solar-500 hover:text-solar-500 text-xs font-medium shrink-0 transition-colors">
+                <i data-lucide="copy" class="w-3.5 h-3.5 text-solar-500"></i>
+                <span>Copy</span>
+              </button>
+            </div>
+
+            <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800">
+              <p class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">Location</p>
+              <p id="contact-location-display" class="text-sm font-medium text-zinc-800 dark:text-zinc-200 mt-0.5">Madrid, Spain</p>
+            </div>
+
+            <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap gap-2">
+              <a id="contact-linkedin" href="https://www.linkedin.com/in/arpan-shukla-452241243/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 hover:border-solar-400 text-xs font-semibold text-zinc-800 dark:text-zinc-200 transition-colors">
+                <i data-lucide="linkedin" class="w-3.5 h-3.5 text-solar-500"></i><span>LinkedIn</span>
+              </a>
+              <a id="contact-github" href="https://github.com/Arpanx41/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 hover:border-solar-400 text-xs font-semibold text-zinc-800 dark:text-zinc-200 transition-colors">
+                <i data-lucide="github" class="w-3.5 h-3.5 text-solar-500"></i><span>GitHub</span>
+              </a>
+              <a id="contact-upwork" href="https://www.upwork.com/freelancers/~01f4fb35b7f19cdc81?p=1884550245990813696" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 hover:border-solar-500 text-xs font-semibold text-zinc-800 dark:text-zinc-200 transition-colors">
+                <i data-lucide="briefcase" class="w-3.5 h-3.5 text-solar-500"></i><span>Upwork</span>
+              </a>
+              <button type="button" id="contact-resume-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-obsidian hover:bg-solar-500 text-white text-xs font-semibold transition-colors">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i><span>Preview Resume</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="sent-messages-box"></div>
+        </div>
+
+        <form id="contact-form" class="lg:col-span-7 rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 space-y-4 shadow-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="c-name" class="text-xs font-medium text-zinc-600 dark:text-zinc-400">Your Name</label>
+              <input id="c-name" name="name" type="text" required placeholder="Alex Rivera" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-sm focus:outline-none focus:ring-2 focus:ring-solar-400/40" />
+            </div>
+            <div class="space-y-1.5">
+              <label for="c-email" class="text-xs font-medium text-zinc-600 dark:text-zinc-400">Email Address</label>
+              <input id="c-email" name="email" type="email" required placeholder="alex@company.com" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-sm focus:outline-none focus:ring-2 focus:ring-solar-400/40" />
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <label for="c-subject" class="text-xs font-medium text-zinc-600 dark:text-zinc-400">Subject</label>
+            <input id="c-subject" name="subject" type="text" required placeholder="AI / Backend opportunity or collaboration" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-sm focus:outline-none focus:ring-2 focus:ring-solar-400/40" />
+          </div>
+          <div class="space-y-1.5">
+            <label for="c-message" class="text-xs font-medium text-zinc-600 dark:text-zinc-400">Message</label>
+            <textarea id="c-message" name="message" rows="4" required placeholder="Tell me about your team, project, or idea..." class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-sm focus:outline-none focus:ring-2 focus:ring-solar-400/40"></textarea>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <p class="text-[11px] text-zinc-500">Preview mode: submitted messages appear in the session inbox on the left.</p>
+            <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-obsidian hover:bg-solar-500 text-white text-sm font-semibold shadow-xs transition-colors">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Send Message</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Light Editorial Footer -->
+  <footer class="border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-zinc-500 dark:text-zinc-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2.5">
+        <span id="footer-initials" class="w-7 h-7 rounded-lg bg-obsidian text-solar-100 font-serif font-bold text-[11px] flex items-center justify-center">AS</span>
+        <span id="footer-copy" class="text-zinc-700 dark:text-zinc-300">© 2026 Arpan Shukla. All rights reserved.</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="#top" class="text-solar-500 hover:underline font-medium">Back to top ↑</a>
+        <span>Last updated: Nov 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Command Palette Modal (Cmd+K) -->
+  <div id="cmdk-modal" class="hidden fixed inset-0 z-50 bg-zinc-950/50 backdrop-blur-sm flex items-start justify-center pt-[12vh] px-4" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="w-full max-w-lg rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-zinc-200 dark:border-zinc-800">
+        <i data-lucide="search" class="w-4 h-4 text-solar-500 shrink-0"></i>
+        <input id="cmdk-input" type="text" placeholder="Jump to section, project, skill, or action..." class="w-full bg-transparent text-sm text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none" autocomplete="off" />
+        <button id="cmdk-close" type="button" class="text-xs font-mono px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200">ESC</button>
+      </div>
+      <div id="cmdk-results" class="max-h-80 overflow-y-auto p-2 space-y-1"></div>
+      <div class="px-4 py-2.5 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 flex items-center justify-between text-[11px] text-zinc-500">
+        <span>↑ ↓ to navigate · Enter to select</span>
+        <span>⌘K / Ctrl+K</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Case Study Modal -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 bg-zinc-950/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Project case study">
+    <div class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl">
+      <div id="project-modal-body" class="p-6 sm:p-7"></div>
+    </div>
+  </div>
+
+  <!-- Resume Preview Modal -->
+  <div id="resume-modal" class="hidden fixed inset-0 z-50 bg-zinc-950/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Resume preview">
+    <div class="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="file-text" class="w-4 h-4 text-solar-500"></i>
+          <h2 class="font-semibold text-sm">Arpan Shukla | Resume Preview</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="./Shukla_Arpan_CV.pdf" download="Shukla_Arpan_CV.pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-solar-500 hover:bg-obsidian text-white text-xs font-semibold transition-colors"><i data-lucide="file-down" class="w-3.5 h-3.5"></i><span>Download PDF</span></a>
+          <button id="resume-download-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-obsidian hover:bg-solar-500 text-white text-xs font-semibold">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Download HTML</span>
+          </button>
+          <button id="resume-print-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-xs font-medium">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span>Print / PDF</span>
+          </button>
+          <button id="resume-close-btn" type="button" aria-label="Close resume preview" class="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div id="resume-printable" class="p-6 sm:p-8 overflow-y-auto bg-white text-zinc-900 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- Customize Slide-Over Drawer -->
+  <div id="customize-drawer" class="hidden fixed inset-0 z-50 bg-zinc-950/45 backdrop-blur-xs flex justify-end" role="dialog" aria-modal="true" aria-label="Customize portfolio">
+    <div class="w-full max-w-md bg-white dark:bg-zinc-950 border-l border-zinc-200 dark:border-zinc-800 h-full flex flex-col shadow-2xl">
+      <div class="px-5 py-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+        <div>
+          <h2 class="font-serif font-bold text-base">Customize Portfolio</h2>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">Upload photos, add projects, or export JSON.</p>
+        </div>
+        <button id="customize-close" type="button" aria-label="Close customizer" class="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="px-5 pt-3 border-b border-zinc-200 dark:border-zinc-800 flex gap-4 text-xs font-medium">
+        <button type="button" data-cust-tab="profile" class="cust-tab pb-2.5 border-b-2 border-solar-500 text-solar-500">Profile &amp; Photo</button>
+        <button type="button" data-cust-tab="projects" class="cust-tab pb-2.5 border-b-2 border-transparent text-zinc-500">Add Projects</button>
+        <button type="button" data-cust-tab="export" class="cust-tab pb-2.5 border-b-2 border-transparent text-zinc-500">Export / Reset</button>
+      </div>
+
+      <div id="customize-body" class="flex-1 overflow-y-auto p-5 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- HD Photo Lightbox Modal -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-zinc-950/85 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="HD photo preview">
+    <div class="relative max-w-4xl w-full flex flex-col items-center gap-3">
+      <button id="lightbox-close" type="button" aria-label="Close photo preview" class="self-end inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/95 hover:bg-solar-100 text-zinc-950 text-xs font-semibold shadow-md">
+        <i data-lucide="x" class="w-4 h-4"></i>
+        <span>Close</span>
+      </button>
+      <img id="lightbox-img" src="" alt="IE Business School HD photo" class="max-h-[78vh] w-auto max-w-full rounded-2xl shadow-2xl border border-white/15 object-contain" />
+      <div class="text-center">
+        <p id="lightbox-title" class="font-serif font-bold text-base text-white"></p>
+        <p id="lightbox-caption" class="text-xs text-zinc-300 mt-0.5"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    const STORAGE_KEY = 'arpan_shukla_portfolio_v10';
+
+    const DEFAULT_DATA = {
+      profile: {
+        name: 'Arpan Shukla',
+        firstName: 'Arpan',
+        initials: 'AS',
+        roleTitle: 'AI & Backend Software Engineer',
+        roleKicker: 'AI & Backend Software Engineer · IE Business School',
+        headlineLead: 'I engineer AI integrated backend systems &',
+        headlineAccent: 'products that scale.',
+        subheadline: 'Software engineer with 3+ years of experience building REST/gRPC APIs, RAG pipelines, and distributed services in Python, Rust, FastAPI, Docker, and Kubernetes. Currently pursuing AI Product Building at IE Business School.',
+        available: true,
+        availabilityText: 'Building Production AI & Distributed Systems',
+        location: 'Madrid, Spain',
+        email: 'arpanshuklaxnwork@gmail.com',
+        linkedin: 'https://www.linkedin.com/in/arpan-shukla-452241243/',
+        github: 'https://github.com/Arpanx41/',
+        upwork: 'https://www.upwork.com/freelancers/~01f4fb35b7f19cdc81?p=1884550245990813696',
+        portraitDataUrl: './assets/portrait.png',
+        typingRoles: [
+          'AI & Backend Software Engineer',
+          'Master\'s in Digital Strategy, AI and Innovation @ IE Business School',
+          'Former Software Developer & Team Lead @ Intech Systems',
+          'Microsoft National AI Hackathon 2024 Runner Up'
+        ],
+        bioShort: 'I am a software engineer with 3+ years of experience building production backend systems, API driven data integrations, and applied GenAI applications. Most recently, I led engineering teams of 3 to 5 developers at Intech Systems delivering mission critical ERP and API workflows across India, US, Europe (Spain), China, Dubai, and Mauritius.',
+        bioExtended: 'Today, I am based in Madrid pursuing my Master\'s in Digital Strategy, AI, and Innovation at IE University (IE Business School), where I focus on Generative AI and LLM applications, AI product strategy, data driven decision making, and AI governance. Outside coursework, I build autonomous LangGraph agents, low latency RAG engines over 50,000+ documents, and containerized REST/gRPC microservices.'
+      },
+      impactStats: [
+        { value: '3+ yrs', label: 'AI & Backend Engineering', bg: 'linear-gradient(135deg, #ffde1a 0%, #ffce00 100%)', textCls: 'text-zinc-950', subCls: 'text-zinc-800' },
+        { value: '10,000+', label: 'Daily ERP & API Transactions', bg: 'linear-gradient(135deg, #ffce00 0%, #ffa700 100%)', textCls: 'text-zinc-950', subCls: 'text-zinc-900' },
+        { value: '50,000+', label: 'Documents Indexed in RAG', bg: 'linear-gradient(135deg, #ffa700 0%, #ff8d00 100%)', textCls: 'text-zinc-950', subCls: 'text-zinc-900' },
+        { value: '35%', label: 'Faster Incident Resolution', bg: 'linear-gradient(135deg, #ff8d00 0%, #ff7400 100%)', textCls: 'text-white', subCls: 'text-white/90' }
+      ],
+      principles: [
+        {
+          id: 'p1',
+          icon: 'database',
+          title: 'Architect for reliability at scale.',
+          detail: 'High volume systems succeed on clean schemas, idempotent pipelines, and disciplined root cause analysis. At Intech Systems, redesigning SQL/NoSQL data schemas cut ERP processing time by 25% while debugging ETL failures across 10+ international deployments lowered incident resolution time by 35%.'
+        },
+        {
+          id: 'p2',
+          icon: 'cpu',
+          title: 'Bridge GenAI research to measurable products.',
+          detail: 'AI features only matter when evaluated against real metrics. Whether caching and streaming RAG queries to cut latency by 45% or validating cloud cost forecasts within 10% MAPE over 90 days of production data, I pair LLM engineering with strict evaluation harnesses.'
+        },
+        {
+          id: 'p3',
+          icon: 'users',
+          title: 'Lead globally, deliver pragmatically.',
+          detail: 'Great engineering happens at the intersection of business analysts, clients, and developers. Leading 3 to 5 developers across India, US, Europe (Spain), China, Dubai, and Mauritius taught me how to turn ambiguous requirements into production ready releases 25% to 35% faster.'
+        },
+        {
+          id: 'p4',
+          icon: 'sparkles',
+          title: 'Automate repetitive workflows.',
+          detail: 'From building scalable Microsoft Dynamics 365 Business Central automations that saved 10+ manual hours every month to prototyping a natural language number series assistant that earned Runner Up at Microsoft\'s national AI Hackathon, I look for leverage.'
+        }
+      ],
+      timeline: [
+        {
+          id: 'exp-intech',
+          type: 'Full Time',
+          org: 'Intech Systems Pvt. Ltd.',
+          orgUrl: 'https://intech-systems.com/',
+          role: 'Software Developer | Team Lead',
+          location: 'Ahmedabad, India',
+          period: 'Feb 2023 to Mar 2026',
+          badge: '3+ Years · Leadership',
+          summary: 'Led 3 to 5 developers building API driven data integration workflows, high volume SQL/NoSQL ERP architectures, and Microsoft Dynamics 365 Business Central automations for global clients.',
+          bullets: [
+            'Built API driven data integration workflows to ingest, transform, and validate transactional data from REST/SOAP APIs, processing 10,000+ daily transactions across international client deployments.',
+            'Architected SQL/NoSQL data schemas and transformation logic for high volume ERP workloads, reducing data processing time by 25% and improving reliability across business critical systems.',
+            'Developed scalable Microsoft Dynamics 365 Business Central solutions to automate recurring business workflows, reducing manual operational effort by 10+ hours/month.',
+            'Debugged API, schema, and ETL pipeline failures across 10+ deployments, performing root cause analysis and reducing incident resolution time by 35%.',
+            'Partnered with Business Analysts and client facing teams across India, US, Europe (Spain), China, Dubai, and Mauritius, leading 3 to 5 developers to translate customer requirements into production ready data solutions and accelerate delivery by 25% to 35%.'
+          ],
+          tags: ['REST/SOAP APIs', 'SQL/NoSQL', 'ETL Pipelines', 'Dynamics 365 Business Central', 'Team Leadership']
+        },
+        {
+          id: 'edu-ie',
+          type: 'Education',
+          org: 'IE University (IE Business School)',
+          orgUrl: '',
+          role: "Master's in Digital Strategy, AI, and Innovation",
+          location: 'Madrid, Spain',
+          period: 'Apr 2026 to Jul 2027',
+          badge: 'GPA: 3.5 / 4.00',
+          summary: 'Graduate program focused on AI product building, Generative AI & LLM applications, data driven decision making, and AI governance.',
+          bullets: [
+            'Focus areas: Generative AI and LLM applications, AI product strategy, data driven decision making, and governance.',
+            'Combining hands on distributed systems engineering with product strategy and enterprise AI adoption for global markets.'
+          ],
+          tags: ['Generative AI', 'AI Product Strategy', 'LLM Applications', 'AI Governance']
+        },
+        {
+          id: 'edu-indus',
+          type: 'Education',
+          org: 'Indus University',
+          orgUrl: '',
+          role: 'Bachelor of Technology in Computer Science and Engineering',
+          location: 'Ahmedabad, India',
+          period: 'May 2019 to May 2023',
+          badge: 'GPA: 9.31 / 10.00',
+          summary: 'Strong computer science foundation across data structures, algorithms, software engineering, databases, and computer systems.',
+          bullets: [
+            'Graduated with a 9.31 / 10.00 GPA in Computer Science and Engineering.',
+            'Core coursework: Data Structures, Object Oriented Programming (OOPS), Software Engineering, Databases, and Computer Systems.'
+          ],
+          tags: ['Data Structures & Algorithms', 'OOPS', 'Software Engineering', 'Databases', 'Computer Systems']
+        },
+        {
+          id: 'ach-msft',
+          type: 'Achievements',
+          org: 'Microsoft National AI Hackathon 2024',
+          orgUrl: '',
+          role: 'Runner Up: AI Powered Number Series Automation',
+          location: 'National Competition',
+          period: 'Mar 2024 to May 2024',
+          badge: 'National Runner Up',
+          summary: 'Presented a working AI assisted prototype that automated manual Microsoft Dynamics 365 Business Central number series setup via natural language.',
+          bullets: [
+            'Implemented a ChatGPT style prompt interface for Microsoft Dynamics 365 Business Central letting users customize number series formats (date first, custom prefixes) in natural language.',
+            'Built using GitHub Copilot, Copilot tokens, and AL to eliminate repetitive manual ERP configuration.'
+          ],
+          tags: ['GitHub Copilot', 'AL', 'Dynamics 365', 'Prompt Interface']
+        }
+      ],
+      projects: [
+        {
+          id: 'proj-cost-agent',
+          title: 'LLM Powered Cost Intelligence Agent',
+          category: 'AI Agents & RAG',
+          context: 'AI · Freelance Project',
+          period: 'Nov 2025 to Mar 2026',
+          summary: 'Autonomous cloud cost analysis AI agent using LangGraph and RAG to surface committed use discount and right sizing recommendations conversationally.',
+          impact: 'Forecast error validated within 10% MAPE over 90 days of production data',
+          tech: ['Python', 'LangGraph', 'RAG', 'Vector Databases', 'FastAPI', 'PostgreSQL'],
+          highlights: [
+            'Engineered an autonomous cost analysis AI agent using LangGraph and RAG to analyze multi account cloud billing data.',
+            'Retrieved optimization patterns from a vector database to surface committed use discount and right sizing recommendations via a conversational interface.',
+            'Designed a FastAPI backend with a PostgreSQL analytics engine processing historical billing data and validating forecasts against 90 days of production data within 10% MAPE.'
+          ],
+          repoUrl: 'https://github.com/Arpanx41/',
+          repoLabel: 'GitHub',
+          demoUrl: ''
+        },
+        {
+          id: 'proj-doc-qa',
+          title: 'Intelligent Document Q&A Engine',
+          category: 'AI Agents & RAG',
+          context: 'AI · Personal Project',
+          period: 'Aug 2025 to Dec 2025',
+          summary: 'Production grade RAG document question answering platform indexing 50,000+ documents with Redis caching, streaming, and Kubernetes deployment.',
+          impact: '45% lower latency · 5,000+ daily queries · zero downtime REST & gRPC',
+          tech: ['Python', 'LangChain', 'ChromaDB', 'FastAPI', 'Redis', 'Docker', 'Kubernetes', 'gRPC'],
+          highlights: [
+            'Developed a RAG based document Q&A system using LangChain, ChromaDB, and FastAPI, indexing 50,000+ documents into a vector store.',
+            'Engineered Redis caching, streaming responses, retry handling, and containerized Docker & Kubernetes deployment.',
+            'Reduced average response time by 45%, supported 5,000+ daily queries, validated answer quality against a curated evaluation dataset, and enabled zero downtime deployments over REST and gRPC.'
+          ],
+          repoUrl: 'https://github.com/Arpanx41/',
+          repoLabel: 'GitHub',
+          demoUrl: ''
+        },
+        {
+          id: 'proj-cloudbridge',
+          title: 'CloudBridge: Enterprise Data Modernization Accelerator',
+          category: 'Data Engineering & Cloud',
+          context: 'Google Cloud · Personal Project',
+          period: 'Mar 2026 to May 2026',
+          summary: 'Enterprise data integration platform built on Google Cloud Run, Pub/Sub, Dataflow, and BigQuery with scalable batch and streaming ETL pipelines processing 100,000+ transactional records.',
+          impact: '100,000+ transactional records · automated Dataform quality validation & Cloud Monitoring',
+          tech: ['Google Cloud Run', 'Pub/Sub', 'Dataflow', 'BigQuery', 'Dataform', 'Looker Studio', 'Cloud Monitoring', 'ETL/ELT Pipelines'],
+          highlights: [
+            'Architected and implemented an enterprise data integration platform using Google Cloud Run, Pub/Sub, Dataflow, and BigQuery, developing scalable batch and streaming ETL pipelines to ingest, transform, and process 100,000+ transactional records across multiple enterprise data sources.',
+            'Designed dimensional data models and automated data quality validation using BigQuery SQL and Dataform, integrating operational dashboards and Cloud Monitoring to track pipeline reliability, processing performance, and analytical data integrity.'
+          ],
+          repoUrl: 'https://github.com/Arpanx41/',
+          repoLabel: 'GitHub',
+          demoUrl: ''
+        },
+        {
+          id: 'proj-msft-hackathon',
+          title: 'AI Powered Number Series Automation',
+          category: 'Enterprise AI',
+          context: 'Microsoft AI Hackathon 2024 Runner Up',
+          period: 'Mar 2024 to May 2024',
+          summary: 'ChatGPT style natural language prompt interface for Microsoft Dynamics 365 Business Central automating custom number series configuration.',
+          impact: 'Runner Up at Microsoft\'s National AI Hackathon 2024',
+          tech: ['GitHub Copilot', 'Copilot Tokens', 'AL', 'Dynamics 365 Business Central', 'Prompt Engineering'],
+          highlights: [
+            'Implemented a ChatGPT style prompt interface inside Microsoft Dynamics 365 Business Central for natural language number series customization (date first formats, custom prefixes).',
+            'Built with GitHub Copilot, Copilot tokens, and AL to replace error prone manual configuration.',
+            'Earned Runner Up at Microsoft\'s national AI Hackathon with a live working AI assisted prototype.'
+          ],
+          repoUrl: 'https://github.com/Arpanx41/',
+          repoLabel: 'GitHub',
+          demoUrl: ''
+        },
+        {
+          id: 'proj-d365-erp',
+          title: 'Dynamics 365 & ERP REST/SOAP Integration Suite',
+          category: 'D365 & ERP APIs',
+          context: 'Upwork · Enterprise ERP APIs',
+          period: 'Feb 2023 to Mar 2026',
+          summary: 'High volume API driven data integration and workflow automation layer for Microsoft Dynamics 365 Business Central across international client deployments.',
+          impact: '10,000+ daily transactions · 25% faster processing · 10+ hrs/mo automated',
+          tech: ['Dynamics 365 Business Central', 'REST APIs', 'SOAP APIs', 'SQL', 'NoSQL', 'ETL Pipelines'],
+          highlights: [
+            'Built API driven ingestion, transformation, and validation workflows connecting REST/SOAP services with ERP systems at 10,000+ daily transactions.',
+            'Architected optimized SQL/NoSQL schemas for high volume ERP workloads, cutting data processing time by 25%.',
+            'Automated recurring Microsoft Dynamics 365 Business Central workflows saving 10+ manual hours per month and cut incident resolution time by 35% across 10+ global deployments.'
+          ],
+          repoUrl: 'https://www.upwork.com/freelancers/~01f4fb35b7f19cdc81?p=1884550245990813696',
+          repoLabel: 'Upwork Portfolio',
+          demoUrl: 'https://www.upwork.com/freelancers/~01f4fb35b7f19cdc81?p=1884550245990813696'
+        },
+        {
+          id: 'proj-face-mask-upwork',
+          title: 'Face Mask Detection Model',
+          category: 'Machine Learning & AI',
+          context: 'Upwork · Project Excellence',
+          period: '2020 to 2021 (COVID Era)',
+          summary: 'Developed a highly accurate Face Mask Detection Model using machine learning techniques, trained on a diverse dataset of uploaded images to identify whether individuals were wearing masks.',
+          impact: 'Project Excellence highlight built during the 2020 to 2021 COVID era',
+          tech: ['Python', 'Machine Learning', 'Artificial Intelligence', 'Large Language Model', 'Neural Network'],
+          highlights: [
+            'Developed a highly accurate Face Mask Detection Model using machine learning and neural network techniques.',
+            'Trained the model on a diverse dataset of uploaded images to accurately identify whether individuals were wearing masks.',
+            'Showcased on Upwork under Project Excellence; click View on Upwork below to open the live listing.'
+          ],
+          repoUrl: 'https://www.upwork.com/freelancers/~01f4fb35b7f19cdc81?p=1884542445466193920',
+          repoLabel: 'View on Upwork',
+          demoUrl: 'https://www.upwork.com/freelancers/~01f4fb35b7f19cdc81?p=1884542445466193920'
+        }
+      ],
+      gallery: [
+        { id: 'gal-1', span: 'md:col-span-7', aspect: 'aspect-[16/11]', fit: 'object-cover object-center', title: 'IE Tower & Cuatro Torres Business Area', caption: 'Madrid skyline anchored by IE Tower, where our Master\'s in Digital Strategy, AI & Innovation takes place.', imageDataUrl: './assets/ie_photos/IMG_7892.jpg' },
+        { id: 'gal-2', span: 'md:col-span-5', aspect: 'aspect-[4/5] md:aspect-auto md:h-full', fit: 'object-cover object-top', title: 'On Campus at IE Tower', caption: 'Building AI products and exploring tech consulting & digital transformation in Madrid.', imageDataUrl: './assets/ie_photos/IMG_7859.jpg' },
+        { id: 'gal-3', span: 'md:col-span-6', aspect: 'aspect-[16/10]', fit: 'object-cover object-center', title: 'IE Tower Green Campus Walkway', caption: 'Daily walk into IE Tower surrounded by Madrid\'s business district and global cohort.', imageDataUrl: './assets/ie_photos/IMG_7766.jpg' },
+        { id: 'gal-4', span: 'md:col-span-6', aspect: 'aspect-[16/10]', fit: 'object-cover object-center', title: 'IE Business School, Maria de Molina', caption: 'Where strategy, governance, and applied AI coursework come together.', imageDataUrl: './assets/ie_photos/IMG_9254.jpg' }
+      ],
+      skillGroups: [
+        {
+          title: 'ML, Generative AI & LLMs',
+          icon: 'brain-circuit',
+          items: ['AI Agents', 'LLMs', 'RAG', 'LangChain', 'LangGraph', 'ChromaDB', 'Vector Databases', 'PyTorch', 'Scikit learn', 'Hugging Face Transformers', 'NLP', 'Prompt Engineering', 'MLflow']
+        },
+        {
+          title: 'Google Cloud & Data Engineering',
+          icon: 'cloud',
+          items: ['BigQuery', 'Dataflow', 'Pub/Sub', 'Cloud Run', 'Cloud Storage', 'Dataform', 'BigQuery GIS', 'Looker Studio', 'Cloud Monitoring', 'ETL/ELT Pipelines', 'Batch & Streaming Processing', 'Dimensional Data Modelling', 'Data Warehousing']
+        },
+        {
+          title: 'Geospatial Analytics & Enterprise ERP',
+          icon: 'globe',
+          items: ['Rasterio', 'GDAL', 'Sentinel-2', 'NDVI', 'Spatial Analysis', 'Dynamics 365 Business Central', 'AL', 'C/AL', 'OData', 'SOAP APIs']
+        },
+        {
+          title: 'Programming, Backend & Infrastructure',
+          icon: 'server',
+          items: ['Python', 'Rust', 'SQL', 'Java', 'C++', 'Bash', 'FastAPI', 'gRPC', 'REST APIs', 'Docker', 'Kubernetes', 'Redis', 'PostgreSQL', 'TimescaleDB', 'MySQL', 'MongoDB', 'AWS', 'GitHub Actions', 'CI/CD', 'Pytest']
+        }
+      ],
+      languages: [
+        { name: 'English', level: 'Fluent' },
+        { name: 'Hindi', level: 'Fluent' },
+        { name: 'Gujarati', level: 'Native' },
+        { name: 'Spanish', level: 'Intermediate' },
+        { name: 'German', level: 'Intermediate' }
+      ]
+    };
+
+    const AFFILIATION_ITEMS = [
+      { name: 'IE University', logo: './assets/logos/ie_university.png', url: '' },
+      { name: 'IE Business School', logo: './assets/logos/ie_business_school.png', url: '' },
+      { name: 'Dynamics 365', logo: './assets/logos/d365.png', url: '' },
+      { name: 'Microsoft', logo: './assets/logos/microsoft.png', url: '' },
+      { name: 'Intech Systems', logo: './assets/logos/intech.png', url: 'https://intech-systems.com/' },
+      { name: 'Courts Mammouth', logo: './assets/logos/courts_mammouth.png', url: '' },
+      { name: 'IDEC', logo: './assets/logos/idec.png', url: '' },
+      { name: 'Upwork', logo: './assets/logos/upwork.png', url: 'https://www.upwork.com/freelancers/~01f4fb35b7f19cdc81?p=1884550245990813696' },
+      { name: 'Indus University', logo: './assets/logos/indus_university.png', url: '', darkTile: true }
+    ];
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadSavedData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.profile && Array.isArray(parsed.projects)) return parsed;
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+      return deepClone(DEFAULT_DATA);
+    }
+
+    function saveData(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    const state = {
+      data: loadSavedData(),
+      bioExpanded: false,
+      expandedPrinciples: { p1: true },
+      expTab: 'All',
+      expandedTimeline: { 'exp-intech': true, 'edu-ie': true },
+      projectCategory: 'All',
+      projectSearch: '',
+      activeSkillFilter: '',
+      cmdkOpen: false,
+      cmdkQuery: '',
+      cmdkIndex: 0,
+      custOpen: false,
+      custTab: 'profile',
+      mobileOpen: false,
+      sentMessages: []
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const cls = type === 'success'
+        ? 'border-solar-300/60 bg-obsidian text-solar-100'
+        : type === 'error'
+          ? 'border-rose-400 bg-rose-950 text-rose-100'
+          : 'border-zinc-700 bg-obsidian text-zinc-100';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-medium shadow-lg transition-all duration-200 ${cls}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        setTimeout(() => el.remove(), 200);
+      }, 2800);
+    }
+
+    function copyText(text, label = 'Copied to clipboard') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label, 'success')).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label, 'success');
+      } catch (e) {
+        showToast('Could not copy automatically', 'error');
+      }
+      ta.remove();
+    }
+
+    // Typing Role Effect
+    let typingTimer = null;
+    let roleIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+
+    function startTypingTicker() {
+      if (typingTimer) clearTimeout(typingTimer);
+      const el = document.getElementById('typing-role');
+      const roles = state.data.profile.typingRoles || ['AI & Backend Software Engineer'];
+      const current = roles[roleIdx % roles.length];
+
+      if (!isDeleting) {
+        charIdx++;
+        el.textContent = current.slice(0, charIdx);
+        if (charIdx >= current.length) {
+          isDeleting = true;
+          typingTimer = setTimeout(startTypingTicker, 2200);
+          return;
+        }
+        typingTimer = setTimeout(startTypingTicker, 42);
+      } else {
+        charIdx--;
+        el.textContent = current.slice(0, charIdx);
+        if (charIdx <= 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+          typingTimer = setTimeout(startTypingTicker, 350);
+          return;
+        }
+        typingTimer = setTimeout(startTypingTicker, 22);
+      }
+    }
+
+    function handlePortraitFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.data.profile.portraitDataUrl = String(reader.result || '');
+        saveData(state.data);
+        renderProfileAndHero();
+        showToast('Portrait updated in live preview!', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleGalleryUpload(galId, file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const target = state.data.gallery.find((g) => g.id === galId);
+        if (target) {
+          target.imageDataUrl = String(reader.result || '');
+          saveData(state.data);
+          renderGallery();
+          renderIcons();
+          showToast('Gallery photo added!', 'success');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderLogoMarquee() {
+      const cardHtml = AFFILIATION_ITEMS.map((item) => {
+        const inner = `
+          <div class="card-hover flex items-center justify-center px-7 py-4 rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-white hover:border-solar-400 hover:shadow-md transition-all w-[210px] h-[84px] shrink-0">
+            <img src="${escapeHtml(item.logo)}" alt="${escapeHtml(item.name)}" class="max-h-12 max-w-[165px] w-auto h-auto object-contain ${item.darkTile ? 'rounded-lg px-2 py-1 bg-black' : ''}" />
+          </div>
+        `;
+        return item.url
+          ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(item.name)}" class="focus:outline-none">${inner}</a>`
+          : inner;
+      }).join('');
+      document.getElementById('logo-marquee-track').innerHTML = cardHtml + cardHtml;
+    }
+
+    function renderProfileAndHero() {
+      const p = state.data.profile;
+      document.title = `${p.name} | ${p.roleTitle}`;
+      document.getElementById('nav-initials').textContent = p.initials;
+      document.getElementById('nav-name').textContent = p.name;
+      document.getElementById('card-monogram').textContent = p.initials;
+      document.getElementById('card-name').textContent = p.name;
+      document.getElementById('card-role').textContent = p.roleTitle;
+      document.getElementById('card-linkedin').href = p.linkedin;
+      document.getElementById('card-github').href = p.github;
+      document.getElementById('card-upwork').href = p.upwork || 'https://www.upwork.com/freelancers/~01f4fb35b7f19cdc81?p=1884550245990813696';
+
+      document.getElementById('hero-availability').classList.toggle('hidden', !p.available);
+      document.getElementById('hero-availability-text').textContent = p.availabilityText;
+      document.getElementById('hero-location').textContent = p.location;
+      document.getElementById('hero-role-kicker').textContent = p.roleKicker;
+      document.getElementById('hero-display-name').textContent = p.name;
+      document.getElementById('hero-headline').innerHTML = `${escapeHtml(p.headlineLead)} <span class="font-serif italic font-semibold solar-text">${escapeHtml(p.headlineAccent)}</span>`;
+      document.getElementById('hero-subheadline').textContent = p.subheadline;
+
+      const img = document.getElementById('hero-portrait-img');
+      const placeholder = document.getElementById('hero-portrait-placeholder');
+      const uploadLabel = document.getElementById('portrait-upload-label');
+      if (p.portraitDataUrl) {
+        img.src = p.portraitDataUrl;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        uploadLabel.textContent = 'Change Photo';
+      } else {
+        img.removeAttribute('src');
+        img.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        uploadLabel.textContent = 'Add Photo';
+      }
+
+      document.getElementById('contact-email-display').textContent = p.email;
+      document.getElementById('contact-location-display').textContent = p.location;
+      document.getElementById('contact-linkedin').href = p.linkedin;
+      document.getElementById('contact-github').href = p.github;
+      document.getElementById('contact-upwork').href = p.upwork || 'https://www.upwork.com/freelancers/~01f4fb35b7f19cdc81?p=1884550245990813696';
+
+      document.getElementById('footer-initials').textContent = p.initials;
+      document.getElementById('footer-copy').textContent = `© ${new Date().getFullYear()} ${p.name}. All rights reserved.`;
+    }
+
+    function renderAboutSection() {
+      const p = state.data.profile;
+      const bioEl = document.getElementById('about-bio-container');
+      const linkedShort = escapeHtml(p.bioShort).replace(
+        'Intech Systems',
+        '<a href="https://intech-systems.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-zinc-950 dark:text-white underline decoration-solar-400 underline-offset-4 hover:text-solar-500 transition-colors">Intech Systems</a>'
+      );
+      bioEl.innerHTML = state.bioExpanded
+        ? `<p>${linkedShort}</p><p>${escapeHtml(p.bioExtended)}</p>`
+        : `<p>${linkedShort}</p>`;
+
+      document.getElementById('toggle-bio-label').textContent = state.bioExpanded ? 'Show less' : 'Keep reading';
+
+      document.getElementById('impact-stats-grid').innerHTML = state.data.impactStats.map((s) => `
+        <div class="impact-card rounded-2xl p-6 shadow-md" style="background: ${escapeHtml(s.bg)};">
+          <div class="font-serif text-3xl sm:text-4xl font-extrabold tracking-tight ${escapeHtml(s.textCls)}">${escapeHtml(s.value)}</div>
+          <div class="text-xs sm:text-sm font-semibold mt-1.5 ${escapeHtml(s.subCls)}">${escapeHtml(s.label)}</div>
+        </div>
+      `).join('');
+    }
+
+    function bindAppleSpotlight() {
+      document.querySelectorAll('.apple-principle-card').forEach((card) => {
+        if (card.dataset.spotlightBound) return;
+        card.dataset.spotlightBound = '1';
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+
+    function renderPrinciples() {
+      document.getElementById('principles-grid').innerHTML = state.data.principles.map((item) => {
+        const open = Boolean(state.expandedPrinciples[item.id]);
+        return `
+          <div data-toggle-principle="${escapeHtml(item.id)}" role="button" tabindex="0" aria-expanded="${open ? 'true' : 'false'}" class="apple-principle-card cursor-pointer select-none rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-2xs">
+            <div class="relative z-10 w-full flex items-center justify-between gap-3 text-left">
+              <div class="flex items-center gap-3.5">
+                <span class="apple-principle-icon w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-solar-500 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="${escapeHtml(item.icon)}" class="w-4 h-4"></i>
+                </span>
+                <span class="font-semibold text-base text-zinc-950 dark:text-white">${escapeHtml(item.title)}</span>
+              </div>
+              <span class="apple-principle-plus w-7 h-7 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 flex items-center justify-center text-solar-500 shrink-0 text-sm font-mono">${open ? '−' : '+'}</span>
+            </div>
+            ${open ? `<p class="relative z-10 mt-4 pl-14 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">${escapeHtml(item.detail)}</p>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      bindAppleSpotlight();
+    }
+
+    function renderExperience() {
+      const items = state.data.timeline;
+      const types = ['All', 'Full Time', 'Education', 'Achievements'];
+
+      document.getElementById('exp-tabs').innerHTML = types.map((t) => {
+        const count = t === 'All' ? items.length : items.filter((i) => i.type === t).length;
+        const active = state.expTab === t;
+        const cls = active
+          ? 'bg-obsidian text-solar-100 font-semibold'
+          : 'bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:border-solar-400';
+        return `<button type="button" data-exp-tab="${escapeHtml(t)}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm transition-colors ${cls}"><span>${escapeHtml(t)}</span><span class="opacity-75 text-[11px]">${count}</span></button>`;
+      }).join('');
+
+      const filtered = state.expTab === 'All' ? items : items.filter((i) => i.type === state.expTab);
+      document.getElementById('exp-list').innerHTML = filtered.map((item) => {
+        const open = Boolean(state.expandedTimeline[item.id]);
+        const orgHtml = item.orgUrl
+          ? `<a href="${escapeHtml(item.orgUrl)}" target="_blank" rel="noopener noreferrer" data-stop-toggle="true" class="inline-flex items-center gap-1.5 hover:text-solar-500 transition-colors underline decoration-solar-300 underline-offset-4"><span>${escapeHtml(item.org)}</span><i data-lucide="arrow-up-right" class="w-4 h-4 text-solar-500"></i></a>`
+          : escapeHtml(item.org);
+        return `
+          <div class="rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden shadow-2xs hover:border-solar-400/70 transition-colors">
+            <div data-toggle-timeline="${escapeHtml(item.id)}" role="button" tabindex="0" class="w-full p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left hover:bg-zinc-50/70 dark:hover:bg-zinc-800/40 transition-colors cursor-pointer">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-solar-100/30 dark:bg-solar-500/20 text-zinc-900 dark:text-solar-100 border border-solar-300/60">${escapeHtml(item.type)}</span>
+                  <span class="text-xs font-medium text-zinc-500 dark:text-zinc-400">${escapeHtml(item.badge)}</span>
+                </div>
+                <h3 class="font-serif text-lg sm:text-xl font-bold text-zinc-950 dark:text-white">${orgHtml}</h3>
+                <p class="text-sm font-medium text-zinc-700 dark:text-zinc-300">${escapeHtml(item.role)} <span class="text-zinc-400">·</span> <span class="text-zinc-500 dark:text-zinc-400 font-normal">${escapeHtml(item.location)}</span></p>
+              </div>
+              <div class="flex items-center gap-3 self-start sm:self-center shrink-0">
+                <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs font-mono text-zinc-700 dark:text-zinc-300">${escapeHtml(item.period)}</span>
+                <span class="w-8 h-8 rounded-lg border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-solar-500">
+                  <i data-lucide="${open ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i>
+                </span>
+              </div>
+            </div>
+            ${open ? `
+              <div class="px-5 sm:px-6 pb-6 pt-1 border-t border-zinc-100 dark:border-zinc-800 space-y-4">
+                <p class="text-sm text-zinc-600 dark:text-zinc-300 pt-3">${escapeHtml(item.summary)}</p>
+                <ul class="space-y-2 text-sm text-zinc-700 dark:text-zinc-300 list-disc pl-5 leading-relaxed marker:text-solar-500">
+                  ${item.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}
+                </ul>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${item.tags.map((t) => `<span class="px-2.5 py-1 rounded-lg text-xs bg-zinc-100 dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300">${escapeHtml(t)}</span>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderProjects() {
+      const projects = state.data.projects;
+      const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)))];
+
+      document.getElementById('project-filter-bar').innerHTML = categories.map((cat) => {
+        const active = state.projectCategory === cat;
+        const cls = active
+          ? 'bg-obsidian text-solar-100 font-semibold'
+          : 'bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:border-solar-400';
+        return `<button type="button" data-project-cat="${escapeHtml(cat)}" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm transition-colors ${cls}">${escapeHtml(cat)}</button>`;
+      }).join('') + (state.activeSkillFilter ? `
+        <button type="button" id="clear-skill-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-solar-100/30 border border-solar-400/50 text-zinc-900 dark:text-solar-100 text-xs font-semibold">
+          <span>Skill: ${escapeHtml(state.activeSkillFilter)}</span>
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      ` : '');
+
+      const q = state.projectSearch.trim().toLowerCase();
+      const skill = state.activeSkillFilter.toLowerCase();
+
+      const filtered = projects.filter((p) => {
+        const matchCat = state.projectCategory === 'All' || p.category === state.projectCategory;
+        const matchSkill = !skill || p.tech.some((t) => t.toLowerCase().includes(skill)) || p.summary.toLowerCase().includes(skill);
+        const matchQuery = !q || p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || p.tech.some((t) => t.toLowerCase().includes(q));
+        return matchCat && matchSkill && matchQuery;
+      });
+
+      const grid = document.getElementById('projects-grid');
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-800 p-10 text-center space-y-3">
+            <p class="text-sm text-zinc-500 dark:text-zinc-400">No projects matched your current filters.</p>
+            <button type="button" id="reset-proj-filters-btn" class="px-3.5 py-1.5 rounded-xl bg-obsidian text-white text-xs font-semibold">Clear Filters</button>
+          </div>
+        `;
+        const resetBtn = document.getElementById('reset-proj-filters-btn');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            state.projectCategory = 'All';
+            state.projectSearch = '';
+            state.activeSkillFilter = '';
+            document.getElementById('projects-search-input').value = '';
+            renderProjects();
+            renderIcons();
+          });
+        }
+      } else {
+        grid.innerHTML = filtered.map((p) => {
+          const isUpwork = (p.repoUrl || '').includes('upwork.com');
+          const linkLabel = p.repoLabel || (isUpwork ? 'Upwork Portfolio' : 'GitHub');
+          const linkIcon = isUpwork ? 'briefcase' : 'github';
+          return `
+            <article class="apple-principle-card rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-2xs">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-solar-100/30 dark:bg-solar-500/20 text-zinc-900 dark:text-solar-100 border border-solar-300/60">${escapeHtml(p.context)}</span>
+                  <span class="text-[11px] font-mono text-zinc-500">${escapeHtml(p.period)}</span>
+                </div>
+                <div>
+                  <h3 class="font-serif text-lg sm:text-xl font-bold tracking-tight text-zinc-950 dark:text-white">${escapeHtml(p.title)}</h3>
+                  <p class="mt-1.5 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">${escapeHtml(p.summary)}</p>
+                </div>
+                ${p.impact ? `
+                  <div class="relative z-10 flex items-center gap-2 text-xs text-zinc-800 dark:text-solar-100 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl px-3 py-2">
+                    <i data-lucide="trending-up" class="w-3.5 h-3.5 text-solar-500 shrink-0"></i>
+                    <span>${escapeHtml(p.impact)}</span>
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="space-y-4 pt-3 border-t border-zinc-100 dark:border-zinc-800">
+                <div class="flex flex-wrap gap-1.5">
+                  ${p.tech.map((t) => `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-zinc-100 dark:bg-zinc-950 border border-zinc-200/70 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300">${escapeHtml(t)}</span>`).join('')}
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <button type="button" data-open-project="${escapeHtml(p.id)}" class="inline-flex items-center gap-1 text-xs font-semibold text-solar-500 hover:underline">
+                    <span>Detailed Project</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <a href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-solar-500 transition-colors">
+                    <i data-lucide="${linkIcon}" class="w-3.5 h-3.5"></i>
+                    <span>${escapeHtml(linkLabel)}</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      bindAppleSpotlight();
+
+      const clearBtn = document.getElementById('clear-skill-btn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          state.activeSkillFilter = '';
+          renderProjects();
+          renderIcons();
+        });
+      }
+    }
+
+    function openLightbox(galId) {
+      const g = (state.data.gallery || []).find((item) => item.id === galId);
+      if (!g || !g.imageDataUrl) return;
+      document.getElementById('lightbox-img').src = g.imageDataUrl;
+      document.getElementById('lightbox-title').textContent = g.title;
+      document.getElementById('lightbox-caption').textContent = g.caption;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+      renderIcons();
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+    }
+
+    function renderGallery() {
+      const items = state.data.gallery || [];
+      document.getElementById('gallery-grid').innerHTML = items.map((g) => `
+        <button type="button" data-open-lightbox="${escapeHtml(g.id)}" class="relative aspect-[4/3] rounded-2xl overflow-hidden border border-zinc-200/90 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-950 group focus:outline-none focus:ring-2 focus:ring-solar-400">
+          <img src="${escapeHtml(g.imageDataUrl)}" alt="${escapeHtml(g.title)}" class="w-full h-full ${escapeHtml(g.fit || 'object-cover')} transition-transform duration-500 group-hover:scale-105" />
+          <span class="absolute inset-0 bg-obsidian/0 group-hover:bg-obsidian/20 transition-colors"></span>
+          <span class="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-obsidian/85 text-solar-100 text-[10px] font-mono">HD</span>
+        </button>
+      `).join('');
+    }
+
+    function renderSkillsAndLanguages() {
+      document.getElementById('skills-categories-grid').innerHTML = state.data.skillGroups.map((grp) => `
+        <div class="apple-principle-card rounded-2xl border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 space-y-3.5 shadow-2xs">
+          <div class="relative z-10 flex items-center gap-2.5">
+            <span class="apple-principle-icon w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-solar-500 flex items-center justify-center">
+              <i data-lucide="${escapeHtml(grp.icon)}" class="w-4 h-4"></i>
+            </span>
+            <h3 class="font-semibold text-sm sm:text-base text-zinc-950 dark:text-white">${escapeHtml(grp.title)}</h3>
+          </div>
+          <div class="relative z-10 flex flex-wrap gap-2">
+            ${grp.items.map((skill) => `
+              <button type="button" data-filter-skill="${escapeHtml(skill)}" class="px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 hover:-translate-y-0.5 hover:border-solar-400 hover:bg-solar-100/25 dark:hover:bg-solar-500/20 hover:text-zinc-950 dark:hover:text-solar-100 hover:shadow-xs text-xs font-medium text-zinc-700 dark:text-zinc-300 transition-all duration-200">
+                ${escapeHtml(skill)}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      bindAppleSpotlight();
+
+      document.getElementById('languages-list').innerHTML = state.data.languages.map((lang) => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-xs">
+          <span class="font-semibold text-zinc-900 dark:text-zinc-100">${escapeHtml(lang.name)}</span>
+          <span class="text-solar-500">·</span>
+          <span class="text-zinc-600 dark:text-zinc-400">${escapeHtml(lang.level)}</span>
+        </span>
+      `).join('');
+    }
+
+    function renderSentMessages() {
+      const box = document.getElementById('sent-messages-box');
+      if (!state.sentMessages.length) {
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = `
+        <div class="rounded-2xl border border-solar-400/50 bg-solar-100/15 dark:bg-solar-500/15 p-4 space-y-2">
+          <p class="text-xs font-semibold text-zinc-900 dark:text-solar-100">Session Preview Inbox (${state.sentMessages.length})</p>
+          ${state.sentMessages.map((m) => `
+            <div class="text-xs bg-white dark:bg-zinc-900 rounded-xl p-3 border border-zinc-200 dark:border-zinc-800">
+              <div class="font-semibold text-zinc-950 dark:text-white">${escapeHtml(m.subject)} <span class="font-normal text-zinc-500">from ${escapeHtml(m.name)}</span></div>
+              <p class="text-zinc-600 dark:text-zinc-300 mt-1">${escapeHtml(m.message)}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // Command Palette
+    function getCmdkItems() {
+      const items = [
+        { group: 'Sections', label: 'About Me', sub: 'Background & impact metrics', icon: 'user', action: () => scrollToSection('#about') },
+        { group: 'Sections', label: 'How I Work', sub: 'Engineering principles', icon: 'sparkles', action: () => scrollToSection('#principles') },
+        { group: 'Sections', label: 'Experience & Education', sub: 'Intech Systems, IE Business School, Indus University', icon: 'briefcase', action: () => scrollToSection('#experience') },
+        { group: 'Sections', label: 'Projects', sub: 'AI agents, RAG engine & Dynamics 365 ERP APIs', icon: 'folder-git-2', action: () => scrollToSection('#projects') },
+        { group: 'Sections', label: 'IE Business School (Madrid)', sub: 'HD campus photos, AI Product Building & LinkedIn post', icon: 'graduation-cap', action: () => scrollToSection('#ie-journey') },
+        { group: 'Sections', label: 'Speaking & Technical Training', sub: 'Web Services & REST API training at Intech Systems', icon: 'mic', action: () => scrollToSection('#speaking') },
+        { group: 'Sections', label: 'Technical Skills', sub: 'Python, Rust, FastAPI, LangGraph, Kubernetes', icon: 'code-2', action: () => scrollToSection('#skills') },
+        { group: 'Sections', label: 'Contact', sub: state.data.profile.email, icon: 'mail', action: () => scrollToSection('#contact') },
+        ...state.data.projects.map((p) => ({
+          group: 'Projects',
+          label: p.title,
+          sub: `${p.context} · ${p.tech.slice(0, 3).join(', ')}`,
+          icon: 'layers',
+          action: () => openProjectModal(p.id)
+        })),
+        { group: 'Actions', label: 'Preview & Download Resume', sub: 'Open printable resume sheet', icon: 'file-text', action: openResumeModal },
+                { group: 'Actions', label: 'Copy Email Address', sub: state.data.profile.email, icon: 'copy', action: () => copyText(state.data.profile.email, 'Email copied to clipboard') },
+        { group: 'Actions', label: 'Toggle Light / Dark Theme', sub: 'Switch appearance', icon: 'contrast', action: toggleTheme }
+      ];
+      const q = state.cmdkQuery.trim().toLowerCase();
+      if (!q) return items;
+      return items.filter((i) => i.label.toLowerCase().includes(q) || i.sub.toLowerCase().includes(q) || i.group.toLowerCase().includes(q));
+    }
+
+    function scrollToSection(hash) {
+      const target = document.querySelector(hash);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderCmdkResults() {
+      const items = getCmdkItems();
+      const box = document.getElementById('cmdk-results');
+      if (state.cmdkIndex >= items.length) state.cmdkIndex = 0;
+      if (!items.length) {
+        box.innerHTML = `<div class="py-8 text-center text-sm text-zinc-500">No matches for "${escapeHtml(state.cmdkQuery)}"</div>`;
+        return;
+      }
+      box.innerHTML = items.map((item, idx) => {
+        const active = idx === state.cmdkIndex;
+        const cls = active
+          ? 'bg-obsidian text-solar-100'
+          : 'hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200';
+        const subCls = active ? 'text-zinc-300' : 'text-zinc-500 dark:text-zinc-400';
+        return `
+          <button type="button" data-cmdk-idx="${idx}" class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left transition-colors ${cls}">
+            <div class="flex items-center gap-3 min-w-0">
+              <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
+              <div class="min-w-0">
+                <div class="text-sm font-medium truncate">${escapeHtml(item.label)}</div>
+                <div class="text-xs truncate ${subCls}">${escapeHtml(item.sub)}</div>
+              </div>
+            </div>
+            <span class="text-[10px] uppercase tracking-wider opacity-70 shrink-0">${escapeHtml(item.group)}</span>
+          </button>
+        `;
+      }).join('');
+      renderIcons();
+    }
+
+    function openCmdk() {
+      state.cmdkOpen = true;
+      state.cmdkQuery = '';
+      state.cmdkIndex = 0;
+      document.getElementById('cmdk-modal').classList.remove('hidden');
+      const input = document.getElementById('cmdk-input');
+      input.value = '';
+      renderCmdkResults();
+      setTimeout(() => input.focus(), 10);
+    }
+
+    function closeCmdk() {
+      state.cmdkOpen = false;
+      document.getElementById('cmdk-modal').classList.add('hidden');
+    }
+
+    // Project Modal
+    function openProjectModal(projectId) {
+      const p = state.data.projects.find((item) => item.id === projectId);
+      if (!p) return;
+      const isUpwork = (p.repoUrl || '').includes('upwork.com');
+      const linkLabel = p.repoLabel || (isUpwork ? 'View on Upwork' : 'GitHub Profile / Repo');
+      const linkIcon = isUpwork ? 'briefcase' : 'github';
+      document.getElementById('project-modal-body').innerHTML = `
+        <div class="space-y-5">
+          <div class="flex items-start justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-solar-100/30 text-zinc-900 dark:text-solar-100 border border-solar-300/60">${escapeHtml(p.context)}</span>
+                <span class="text-xs font-mono text-zinc-500">${escapeHtml(p.period)}</span>
+              </div>
+              <h2 class="font-serif text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">${escapeHtml(p.title)}</h2>
+            </div>
+            <button type="button" id="close-project-modal" aria-label="Close modal" class="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+          <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">${escapeHtml(p.summary)}</p>
+          ${p.impact ? `
+            <div class="flex items-center gap-2.5 p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-solar-100 text-sm font-medium">
+              <i data-lucide="trending-up" class="w-4 h-4 text-solar-500 shrink-0"></i>
+              <span>${escapeHtml(p.impact)}</span>
+            </div>
+          ` : ''}
+          <div class="space-y-2">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500">Engineering Highlights</h3>
+            <ul class="space-y-2 text-sm text-zinc-700 dark:text-zinc-300 list-disc pl-5 leading-relaxed marker:text-solar-500">
+              ${p.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500">Technologies</h3>
+            <div class="flex flex-wrap gap-1.5">
+              ${p.tech.map((t) => `<span class="px-2.5 py-1 rounded-lg text-xs bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300">${escapeHtml(t)}</span>`).join('')}
+            </div>
+          </div>
+          <div class="pt-4 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap gap-2.5">
+            <a href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-obsidian hover:bg-solar-500 text-white text-sm font-semibold transition-colors">
+              <i data-lucide="${linkIcon}" class="w-4 h-4"></i><span>${escapeHtml(linkLabel)}</span>
+            </a>
+          </div>
+        </div>
+      `;
+      document.getElementById('project-modal').classList.remove('hidden');
+      document.getElementById('close-project-modal').addEventListener('click', closeProjectModal);
+      renderIcons();
+    }
+
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+    }
+
+    // Resume Preview Modal
+    function buildResumeHtml() {
+      const p = state.data.profile;
+      const exp = state.data.timeline.filter((i) => i.type === 'Full Time');
+      const edu = state.data.timeline.filter((i) => i.type === 'Education');
+      return `
+        <div class="border-b border-zinc-200 pb-4">
+          <h1 class="font-serif text-2xl font-bold text-zinc-950">${escapeHtml(p.name)}</h1>
+          <p class="text-sm font-semibold text-solar-500 mt-0.5">${escapeHtml(p.roleTitle)}</p>
+          <p class="text-xs text-zinc-600 mt-1.5">${escapeHtml(p.location)} · ${escapeHtml(p.email)} · ${escapeHtml(p.linkedin)} · ${escapeHtml(p.github)}</p>
+        </div>
+        <div class="space-y-1">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-500">Professional Summary</h2>
+          <p class="text-xs sm:text-sm text-zinc-700 leading-relaxed">${escapeHtml(p.subheadline)}</p>
+        </div>
+        <div class="space-y-2.5">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-500">Education</h2>
+          ${edu.map((e) => `
+            <div class="space-y-0.5">
+              <div class="flex justify-between gap-2 text-sm font-semibold">
+                <span>${escapeHtml(e.org)} | ${escapeHtml(e.role)}</span>
+                <span class="text-xs font-mono text-zinc-500">${escapeHtml(e.period)}</span>
+              </div>
+              <p class="text-xs text-zinc-600">${escapeHtml(e.location)} · ${escapeHtml(e.badge)} · ${escapeHtml(e.summary)}</p>
+            </div>
+          `).join('')}
+        </div>
+        <div class="space-y-2.5">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-500">Professional Experience</h2>
+          ${exp.map((e) => `
+            <div class="space-y-1">
+              <div class="flex justify-between gap-2 text-sm font-semibold">
+                <span>${escapeHtml(e.org)} (${escapeHtml(e.orgUrl || '')}) | ${escapeHtml(e.role)}</span>
+                <span class="text-xs font-mono text-zinc-500">${escapeHtml(e.period)}</span>
+              </div>
+              <ul class="list-disc pl-5 text-xs text-zinc-700 space-y-1">
+                ${e.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+        <div class="space-y-2.5">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-500">Projects</h2>
+          ${state.data.projects.map((pr) => `
+            <div class="space-y-0.5">
+              <div class="flex justify-between gap-2 text-sm font-semibold">
+                <span>${escapeHtml(pr.title)} (${escapeHtml(pr.context)})</span>
+                <span class="text-xs font-mono text-zinc-500">${escapeHtml(pr.period)}</span>
+              </div>
+              <p class="text-xs text-zinc-700">${escapeHtml(pr.summary)} [${escapeHtml(pr.tech.join(', '))}]</p>
+            </div>
+          `).join('')}
+        </div>
+        <div class="space-y-1">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-500">Technical Skills</h2>
+          ${state.data.skillGroups.map((g) => `<p class="text-xs text-zinc-700"><strong>${escapeHtml(g.title)}:</strong> ${escapeHtml(g.items.join(', '))}</p>`).join('')}
+        </div>
+        <div class="space-y-1">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-500">Languages</h2>
+          <p class="text-xs text-zinc-700">${state.data.languages.map((l) => `${escapeHtml(l.name)} (${escapeHtml(l.level)})`).join(' · ')}</p>
+        </div>
+      `;
+    }
+
+    function openResumeModal() {
+      document.getElementById('resume-printable').innerHTML = buildResumeHtml();
+      document.getElementById('resume-modal').classList.remove('hidden');
+      renderIcons();
+    }
+
+    function closeResumeModal() {
+      document.getElementById('resume-modal').classList.add('hidden');
+    }
+
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+    }
+
+    // Customize Drawer
+    function openCustomizeDrawer() {
+      state.custOpen = true;
+      document.getElementById('customize-drawer').classList.remove('hidden');
+      renderCustomizeDrawer();
+    }
+
+    function closeCustomizeDrawer() {
+      state.custOpen = false;
+      document.getElementById('customize-drawer').classList.add('hidden');
+    }
+
+    function renderCustomizeDrawer() {
+      document.querySelectorAll('.cust-tab').forEach((btn) => {
+        const active = btn.dataset.custTab === state.custTab;
+        btn.className = active
+          ? 'cust-tab pb-2.5 border-b-2 border-solar-500 text-solar-500'
+          : 'cust-tab pb-2.5 border-b-2 border-transparent text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200';
+      });
+
+      const body = document.getElementById('customize-body');
+      const p = state.data.profile;
+
+      if (state.custTab === 'profile') {
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-3.5 space-y-2">
+              <p class="text-xs font-semibold text-zinc-900 dark:text-zinc-200">Portrait Photo</p>
+              <input id="drawer-photo-input" type="file" accept="image/*" class="block w-full text-xs text-zinc-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-obsidian file:text-white file:text-xs file:font-semibold" />
+              ${p.portraitDataUrl ? `<button type="button" id="remove-photo-btn" class="text-xs text-rose-600 hover:underline">Remove uploaded photo</button>` : ''}
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+              <div class="col-span-2 space-y-1">
+                <label class="text-xs font-medium text-zinc-500">Full Name</label>
+                <input data-pfield="name" type="text" value="${escapeHtml(p.name)}" class="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm" />
+              </div>
+              <div class="space-y-1">
+                <label class="text-xs font-medium text-zinc-500">Initials</label>
+                <input data-pfield="initials" type="text" maxlength="3" value="${escapeHtml(p.initials)}" class="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm uppercase" />
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-medium text-zinc-500">Role Kicker (Monospace)</label>
+              <input data-pfield="roleKicker" type="text" value="${escapeHtml(p.roleKicker)}" class="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-medium text-zinc-500">Headline (Sans Lead)</label>
+              <input data-pfield="headlineLead" type="text" value="${escapeHtml(p.headlineLead)}" class="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-medium text-zinc-500">Headline (Italic Serif Accent)</label>
+              <input data-pfield="headlineAccent" type="text" value="${escapeHtml(p.headlineAccent)}" class="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-medium text-zinc-500">Subheadline</label>
+              <textarea data-pfield="subheadline" rows="3" class="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm">${escapeHtml(p.subheadline)}</textarea>
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900">
+              <span class="text-xs font-semibold">Show Availability Pill</span>
+              <input id="cust-avail-toggle" type="checkbox" ${p.available ? 'checked' : ''} class="w-4 h-4 accent-solar-500 cursor-pointer" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-medium text-zinc-500">Location</label>
+              <input data-pfield="location" type="text" value="${escapeHtml(p.location)}" class="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-medium text-zinc-500">Email</label>
+              <input data-pfield="email" type="email" value="${escapeHtml(p.email)}" class="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm" />
+            </div>
+          </div>
+        `;
+        document.getElementById('drawer-photo-input').addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) {
+            handlePortraitFile(e.target.files[0]);
+            renderCustomizeDrawer();
+          }
+        });
+        const removeBtn = document.getElementById('remove-photo-btn');
+        if (removeBtn) {
+          removeBtn.addEventListener('click', () => {
+            state.data.profile.portraitDataUrl = '';
+            saveData(state.data);
+            renderProfileAndHero();
+            renderCustomizeDrawer();
+            showToast('Removed portrait photo');
+          });
+        }
+        body.querySelectorAll('[data-pfield]').forEach((el) => {
+          el.addEventListener('input', (e) => {
+            state.data.profile[e.target.dataset.pfield] = e.target.value;
+            saveData(state.data);
+            renderAll();
+          });
+        });
+        document.getElementById('cust-avail-toggle').addEventListener('change', (e) => {
+          state.data.profile.available = e.target.checked;
+          saveData(state.data);
+          renderAll();
+        });
+      } else if (state.custTab === 'projects') {
+        body.innerHTML = `
+          <div class="space-y-5">
+            <form id="add-project-form" class="space-y-2.5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Add a New Project</h3>
+              <input name="title" required placeholder="Project title" class="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm" />
+              <div class="grid grid-cols-2 gap-2">
+                <input name="category" required placeholder="Category (AI Agents & RAG / D365 & ERP APIs)" class="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm" />
+                <input name="period" value="2026" placeholder="Period" class="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm" />
+              </div>
+              <input name="context" placeholder="Context (AI / D365 ERP / Upwork)" class="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm" />
+              <textarea name="summary" required rows="2" placeholder="Concise summary of what you built" class="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm"></textarea>
+              <input name="impact" placeholder="Key metric or outcome (optional)" class="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm" />
+              <input name="tech" placeholder="Tech stack (comma separated)" class="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm" />
+              <input name="repoUrl" placeholder="GitHub or Upwork URL" value="${escapeHtml(p.github)}" class="w-full px-3 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm" />
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-obsidian hover:bg-solar-500 text-white text-xs font-semibold transition-colors">Add Project</button>
+            </form>
+
+            <div class="space-y-2 pt-4 border-t border-zinc-200 dark:border-zinc-800">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Current Projects (${state.data.projects.length})</h3>
+              ${state.data.projects.map((pr) => `
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900">
+                  <div class="min-w-0">
+                    <p class="text-xs font-semibold truncate">${escapeHtml(pr.title)}</p>
+                    <p class="text-[11px] text-zinc-500">${escapeHtml(pr.context)}</p>
+                  </div>
+                  <button type="button" data-del-proj="${escapeHtml(pr.id)}" class="px-2 py-1 rounded-md text-[11px] text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50">Remove</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        document.getElementById('add-project-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const tech = String(fd.get('tech') || '').split(',').map((s) => s.trim()).filter(Boolean);
+          const cat = String(fd.get('category') || 'AI Agents & RAG').trim();
+          const url = String(fd.get('repoUrl') || p.github).trim();
+          const newProj = {
+            id: 'proj-' + Date.now(),
+            title: String(fd.get('title') || '').trim(),
+            category: cat,
+            context: String(fd.get('context') || 'Personal Project').trim(),
+            period: String(fd.get('period') || '2026').trim(),
+            summary: String(fd.get('summary') || '').trim(),
+            impact: String(fd.get('impact') || '').trim(),
+            tech: tech.length ? tech : ['Python', 'FastAPI'],
+            highlights: [String(fd.get('summary') || '').trim()],
+            repoUrl: url,
+            repoLabel: url.includes('upwork.com') ? 'Upwork Portfolio' : 'GitHub',
+            demoUrl: ''
+          };
+          if (cat.toLowerCase().includes('d365') || cat.toLowerCase().includes('erp')) {
+            state.data.projects.push(newProj);
+          } else {
+            state.data.projects.unshift(newProj);
+          }
+          saveData(state.data);
+          renderAll();
+          renderCustomizeDrawer();
+          showToast('Project added to portfolio!', 'success');
+        });
+        body.querySelectorAll('[data-del-proj]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.data.projects = state.data.projects.filter((item) => item.id !== btn.dataset.delProj);
+            saveData(state.data);
+            renderAll();
+            renderCustomizeDrawer();
+            showToast('Project removed');
+          });
+        });
+      } else {
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 space-y-2.5">
+              <h3 class="text-sm font-semibold">Export Portfolio Data (JSON)</h3>
+              <p class="text-xs text-zinc-500">Save your personalized data to drop into a Next.js or static site repo.</p>
+              <button type="button" id="export-json-btn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-obsidian hover:bg-solar-500 text-white text-xs font-semibold">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Download arpan-portfolio.json</span>
+              </button>
+            </div>
+            <div class="rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/40 dark:bg-rose-950/20 p-4 space-y-2.5">
+              <h3 class="text-sm font-semibold text-rose-700 dark:text-rose-400">Reset to CV Defaults</h3>
+              <p class="text-xs text-zinc-500">Restore the original portfolio content imported from your CV.</p>
+              <button type="button" id="reset-cv-btn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-400 text-xs font-semibold">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Reset to CV Data</span>
+              </button>
+            </div>
+          </div>
+        `;
+        document.getElementById('export-json-btn').addEventListener('click', () => {
+          downloadFile('arpan-portfolio.json', JSON.stringify(state.data, null, 2), 'application/json');
+          showToast('Exported arpan-portfolio.json', 'success');
+        });
+        document.getElementById('reset-cv-btn').addEventListener('click', () => {
+          state.data = deepClone(DEFAULT_DATA);
+          saveData(state.data);
+          renderAll();
+          renderCustomizeDrawer();
+          showToast('Restored original CV data');
+        });
+      }
+      renderIcons();
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      showToast(isDark ? 'Switched to dark theme' : 'Switched to clean editorial theme');
+    }
+
+    function renderAll() {
+      renderProfileAndHero();
+      renderLogoMarquee();
+      renderAboutSection();
+      renderPrinciples();
+      renderExperience();
+      renderProjects();
+      renderGallery();
+      renderSkillsAndLanguages();
+      renderSentMessages();
+      renderIcons();
+    }
+
+    // Event Delegation
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-stop-toggle]')) {
+        return;
+      }
+
+      const principleBtn = e.target.closest('[data-toggle-principle]');
+      if (principleBtn) {
+        const id = principleBtn.dataset.togglePrinciple;
+        state.expandedPrinciples[id] = !state.expandedPrinciples[id];
+        renderPrinciples();
+        renderIcons();
+        return;
+      }
+
+      const expTab = e.target.closest('[data-exp-tab]');
+      if (expTab) {
+        state.expTab = expTab.dataset.expTab;
+        renderExperience();
+        renderIcons();
+        return;
+      }
+
+      const tlBtn = e.target.closest('[data-toggle-timeline]');
+      if (tlBtn) {
+        const id = tlBtn.dataset.toggleTimeline;
+        state.expandedTimeline[id] = !state.expandedTimeline[id];
+        renderExperience();
+        renderIcons();
+        return;
+      }
+
+      const projCat = e.target.closest('[data-project-cat]');
+      if (projCat) {
+        state.projectCategory = projCat.dataset.projectCat;
+        renderProjects();
+        renderIcons();
+        return;
+      }
+
+      const skillBtn = e.target.closest('[data-filter-skill]');
+      if (skillBtn) {
+        state.activeSkillFilter = skillBtn.dataset.filterSkill;
+        state.projectCategory = 'All';
+        renderProjects();
+        renderIcons();
+        scrollToSection('#projects');
+        return;
+      }
+
+      const openLb = e.target.closest('[data-open-lightbox]');
+      if (openLb) {
+        openLightbox(openLb.dataset.openLightbox);
+        return;
+      }
+
+      const openProj = e.target.closest('[data-open-project]');
+      if (openProj) {
+        openProjectModal(openProj.dataset.openProject);
+        return;
+      }
+
+      const copyEmail = e.target.closest('[data-copy-email]');
+      if (copyEmail) {
+        copyText(state.data.profile.email, 'Email copied to clipboard');
+        return;
+      }
+
+      const cmdkItem = e.target.closest('[data-cmdk-idx]');
+      if (cmdkItem) {
+        const items = getCmdkItems();
+        const chosen = items[Number(cmdkItem.dataset.cmdkIdx)];
+        if (chosen) {
+          closeCmdk();
+          chosen.action();
+        }
+        return;
+      }
+
+      const custTab = e.target.closest('[data-cust-tab]');
+      if (custTab) {
+        state.custTab = custTab.dataset.custTab;
+        renderCustomizeDrawer();
+        return;
+      }
+
+      if (e.target.closest('[data-mobile-link]')) {
+        state.mobileOpen = false;
+        document.getElementById('mobile-nav').classList.add('hidden');
+      }
+    });
+
+    document.getElementById('portrait-upload-input').addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        handlePortraitFile(e.target.files[0]);
+      }
+    });
+
+    document.getElementById('toggle-bio-btn').addEventListener('click', () => {
+      state.bioExpanded = !state.bioExpanded;
+      renderAboutSection();
+      renderIcons();
+    });
+
+    document.getElementById('projects-search-input').addEventListener('input', (e) => {
+      state.projectSearch = e.target.value;
+      renderProjects();
+      renderIcons();
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.sentMessages.unshift({
+        name: String(fd.get('name') || '').trim(),
+        email: String(fd.get('email') || '').trim(),
+        subject: String(fd.get('subject') || '').trim(),
+        message: String(fd.get('message') || '').trim()
+      });
+      e.target.reset();
+      renderSentMessages();
+      showToast('Message recorded in preview inbox!', 'success');
+    });
+
+    document.getElementById('cmdk-trigger').addEventListener('click', openCmdk);
+    document.getElementById('cmdk-close').addEventListener('click', closeCmdk);
+    document.getElementById('customize-trigger').addEventListener('click', openCustomizeDrawer);
+    document.getElementById('customize-close').addEventListener('click', closeCustomizeDrawer);
+    document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+    document.getElementById('hero-resume-btn').addEventListener('click', openResumeModal);
+    document.getElementById('contact-resume-btn').addEventListener('click', openResumeModal);
+    document.getElementById('resume-close-btn').addEventListener('click', closeResumeModal);
+    document.getElementById('resume-print-btn').addEventListener('click', () => window.print());
+    document.getElementById('resume-download-btn').addEventListener('click', () => {
+      const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>${escapeHtml(state.data.profile.name)} | Resume</title><style>body{font-family:Inter,system-ui,sans-serif;max-width:780px;margin:40px auto;padding:0 20px;color:#141413;line-height:1.5}h1{margin:0}h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#71717a;margin-top:22px}</style></head><body>${buildResumeHtml()}</body></html>`;
+      downloadFile('Arpan_Shukla_Resume.html', html, 'text/html');
+      showToast('Downloaded Arpan_Shukla_Resume.html', 'success');
+    });
+
+    document.getElementById('mobile-menu-toggle').addEventListener('click', () => {
+      state.mobileOpen = !state.mobileOpen;
+      document.getElementById('mobile-nav').classList.toggle('hidden', !state.mobileOpen);
+    });
+
+    document.getElementById('cmdk-input').addEventListener('input', (e) => {
+      state.cmdkQuery = e.target.value;
+      state.cmdkIndex = 0;
+      renderCmdkResults();
+    });
+
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    ['cmdk-modal', 'project-modal', 'resume-modal', 'customize-drawer', 'lightbox-modal'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) {
+          if (id === 'cmdk-modal') closeCmdk();
+          if (id === 'project-modal') closeProjectModal();
+          if (id === 'resume-modal') closeResumeModal();
+          if (id === 'customize-drawer') closeCustomizeDrawer();
+          if (id === 'lightbox-modal') closeLightbox();
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (state.cmdkOpen) closeCmdk();
+        else openCmdk();
+        return;
+      }
+      if (e.key === 'Escape') {
+        closeCmdk();
+        closeProjectModal();
+        closeResumeModal();
+        closeCustomizeDrawer();
+        closeLightbox();
+        return;
+      }
+      if (state.cmdkOpen) {
+        const items = getCmdkItems();
+        if (!items.length) return;
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          state.cmdkIndex = (state.cmdkIndex + 1) % items.length;
+          renderCmdkResults();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          state.cmdkIndex = (state.cmdkIndex - 1 + items.length) % items.length;
+          renderCmdkResults();
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const chosen = items[state.cmdkIndex];
+          if (chosen) {
+            closeCmdk();
+            chosen.action();
+          }
+        }
+      }
+    });
+
+    renderAll();
+    startTypingTicker();
+  </script>
+</body>
+</html>
